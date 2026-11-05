@@ -1,0 +1,18 @@
+name: Publish image
+
+# Builds the image and pushes it to GHCR. Run by hand. This doesn't deploy:
+# Runqora projects don't deploy automatically, so start deployments in Coolify.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  docs:
+    uses: Amblydia/github-actions/.github/workflows/docker-build.yml@main
+    with:
+      push: true
+      test-target: checks
