@@ -13,6 +13,15 @@ const config = {
   rewrites() {
     return {
       beforeFiles: [
+        // CraftUI publishes its own items. See amblydia/craft-ui.
+        {
+          destination: "https://craftui.runqora.dev/r/:name",
+          source: "/r/:style/:name(craft-[^/]+\\.json)",
+        },
+        {
+          destination: "https://craftui.runqora.dev/r/:name",
+          source: "/r/:name(craft-[^/]+\\.json)",
+        },
         {
           destination: "/r/base/:name",
           source: "/r/:style(base-[^/]+)/:name",
