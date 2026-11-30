@@ -114,13 +114,25 @@ run(
   projectDir
 );
 
+// Only our own files are checked for asChild. Files from other registries,
+// such as Dice UI's faceted, may pass asChild on purpose to a library that is
+// not Base UI (cmdk's Command.Item), and tsc and the build still cover them.
+const ownFiles = new Set(
+  registry.items.flatMap((item) =>
+    item.files.map((file) =>
+      // "@components/storage/file-browser.tsx" → "components/storage/…"
+      join(projectDir, file.target.replace("@", ""))
+    )
+  )
+);
+
 const problems: string[] = [];
 for (const file of listFiles(join(projectDir, "components"))) {
   const content = readFileSync(file, "utf8");
   if (content.includes("IconPlaceholder")) {
     problems.push(`${file}: IconPlaceholder was not replaced`);
   }
-  if (base === "base" && content.includes("asChild")) {
+  if (base === "base" && ownFiles.has(file) && content.includes("asChild")) {
     problems.push(`${file}: asChild was not turned into render`);
   }
 }
