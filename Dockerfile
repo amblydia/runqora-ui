@@ -7,7 +7,7 @@
 # `checks` is a validation stage for CI and is not part of the image.
 
 # ---- Base ------------------------------------------------------------------
-FROM oven/bun:1.3 AS base
+FROM oven/bun:1.5 AS base
 WORKDIR /app
 
 # ---- Manifests -------------------------------------------------------------
